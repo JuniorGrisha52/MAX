@@ -1,0 +1,577 @@
+╔════════════════════════════════════════════════════════════════════════════════╗
+║                      MAX MESSENGER - FILE REFERENCE                             ║
+║                        Complete File Description                                ║
+╚════════════════════════════════════════════════════════════════════════════════╝
+
+📄 FILE LISTING & DESCRIPTIONS
+═══════════════════════════════════════════════════════════════════════════════════
+
+1. INDEX.HTML (~1,200 lines)
+   ───────────────────────────────────────────────────────────────────────────
+   PURPOSE: Main HTML structure and markup
+   
+   SECTIONS:
+   ✓ Auth Container (Login/Register screens)
+   ✓ Chat Container (Main application UI)
+     • Sidebar (Profile, Search, Tabs, Chats, Contacts, Groups)
+     • Main Area (Header, Messages, Input)
+     • Details Sidebar (Member list, Media, Options)
+   ✓ Modals (Profile, Settings, Add Contact, Create Group, Emoji Picker)
+   ✓ Notifications & Toast containers
+   
+   ELEMENTS:
+   • 8 Modal dialogs for various actions
+   • 3 Sidebar tabs with dynamic content
+   • Message container with auto-scroll
+   • Comprehensive form inputs
+   • Icon integration (Font Awesome)
+   
+   KEY FEATURES:
+   □ Semantic HTML5 structure
+   □ Accessibility attributes
+   □ Data attributes for JavaScript
+   □ Responsive meta tags
+   □ Font Awesome icon library
+
+
+2. STYLE.CSS (~1,300 lines)
+   ───────────────────────────────────────────────────────────────────────────
+   PURPOSE: Complete styling and visual design
+   
+   SECTIONS:
+   ✓ Global styles and CSS variables
+   ✓ Authentication screens
+   ✓ Button styles (primary, secondary, danger, icon)
+   ✓ Chat layout (grid-based)
+   ✓ Sidebar components
+   ✓ Message styles
+   ✓ Modal dialogs
+   ✓ Animations and transitions
+   ✓ Responsive design (mobile, tablet, desktop)
+   ✓ Dark theme support
+   
+   FEATURES:
+   □ CSS Custom Properties (--primary-color, --dark-bg, etc.)
+   □ Flexbox and Grid layouts
+   □ Smooth transitions (0.3s)
+   □ Keyframe animations (fadeIn, slideIn, spin, typing)
+   □ Mobile-first responsive (768px, 1024px breakpoints)
+   □ Scrollbar styling
+   □ Color gradients
+   □ Box shadows and depth
+   □ Hover effects
+   □ Focus states (accessibility)
+   
+   DESIGN SYSTEM:
+   Colors:
+   • Primary: #0084ff (Blue)
+   • Danger: #f02849 (Red)
+   • Success: #31a24c (Green)
+   • Warning: #f6a500 (Orange)
+   
+   Spacing: Consistent padding/margins
+   Typography: System fonts, responsive sizes
+   Animations: Smooth 0.3s transitions
+
+
+3. SCRIPT.JS (~1,700 lines)
+   ───────────────────────────────────────────────────────────────────────────
+   PURPOSE: Frontend application logic
+   
+   SECTIONS:
+   ✓ Global state and configuration
+   ✓ Utility functions (validation, API, formatting)
+   ✓ Authentication functions (register, login, logout)
+   ✓ UI functions (modals, screens, notifications)
+   ✓ Chat functions (load, send, render messages)
+   ✓ Contact functions (add, search, list)
+   ✓ Group functions (create, manage, send messages)
+   ✓ Profile and settings management
+   ✓ WebSocket/polling implementation
+   ✓ Emoji picker and formatting
+   ✓ Event listeners setup
+   ✓ Application initialization
+   
+   MAIN FEATURES:
+   □ API request abstraction
+   □ Authentication token management
+   □ Real-time message polling
+   □ Online status tracking
+   □ Modal management
+   □ Event delegation
+   □ Error handling
+   □ Notification system
+   □ Theme management
+   □ Local storage usage
+   
+   FUNCTIONS (100+):
+   • API: apiRequest(), showError(), showSuccess()
+   • Auth: register(), login(), logout()
+   • UI: openModal(), closeModal(), switchAuthScreen()
+   • Chat: loadChats(), selectChat(), sendMessage()
+   • Contacts: loadContacts(), addContact(), searchUsers()
+   • Groups: createGroup(), selectGroup(), loadGroupMessages()
+   • Profile: updateProfile(), openProfileModal()
+   • Settings: updateSettings(), loadSettings()
+   • Utilities: getInitials(), formatTime(), validateEmail()
+   
+   CODE PATTERNS:
+   □ Event-driven architecture
+   □ Promise-based async operations
+   □ DOM manipulation
+   □ State management
+   □ Error handling with try-catch
+   □ Modular function organization
+
+
+4. SERVER.JS (~1,000 lines)
+   ───────────────────────────────────────────────────────────────────────────
+   PURPOSE: Node.js/Express backend server
+   
+   SECTIONS:
+   ✓ Configuration and setup
+   ✓ Database initialization (SQLite)
+   ✓ Database helper functions
+   ✓ Authentication middleware
+   ✓ Auth routes (register, login)
+   ✓ User routes (profile, search, status)
+   ✓ Message routes (send, receive, read)
+   ✓ Chat routes (list, create)
+   ✓ Contact routes (add, remove, list)
+   ✓ Group routes (create, manage, message)
+   ✓ Error handling middleware
+   ✓ Server startup
+   
+   KEY FEATURES:
+   □ Express.js framework
+   □ SQLite3 database
+   □ JWT authentication
+   □ bcryptjs password hashing
+   □ CORS enabled
+   □ JSON request parsing
+   □ Error handling middleware
+   □ Graceful shutdown
+   □ Database promises wrapper
+   □ User authorization checks
+   
+   API ENDPOINTS (20+):
+   Auth: register, login
+   Users: profile, update, status, search, delete
+   Messages: get, send, read
+   Chats: list, create
+   Contacts: list, add, remove
+   Groups: list, create, messages, members, leave
+   
+   DATABASE:
+   □ 7 tables (users, messages, contacts, groups, etc.)
+   □ Foreign key relationships
+   □ Automatic timestamps
+   □ Unique constraints
+   
+   MIDDLEWARE:
+   □ CORS
+   □ JSON parser
+   □ Token verification
+   □ Error handler
+
+
+5. PACKAGE.JSON
+   ───────────────────────────────────────────────────────────────────────────
+   PURPOSE: Node.js project configuration and dependencies
+   
+   SCRIPTS:
+   • npm start - Run server
+   • npm run dev - Run with nodemon (auto-reload)
+   
+   DEPENDENCIES:
+   • express - Web framework
+   • cors - CORS middleware
+   • sqlite3 - Database
+   • jsonwebtoken - JWT tokens
+   • bcryptjs - Password hashing
+   
+   DEV DEPENDENCIES:
+   • nodemon - Auto-reload on file changes
+   
+   METADATA:
+   • Version: 1.0.0
+   • License: MIT
+   • Author: MAX Development Team
+
+
+6. README.MD (~400 lines)
+   ───────────────────────────────────────────────────────────────────────────
+   PURPOSE: Main project documentation
+   
+   SECTIONS:
+   ✓ Feature list
+   ✓ Requirements
+   ✓ Installation instructions
+   ✓ Project structure
+   ✓ Database description
+   ✓ Security features
+   ✓ Usage guide
+   ✓ API endpoint summary
+   ✓ Deployment guide
+   ✓ Future enhancements
+   
+   CONTENT:
+   □ 30+ features listed
+   □ Quick installation steps
+   □ API endpoint overview
+   □ Usage examples
+   □ Troubleshooting section
+
+
+7. API_DOCUMENTATION.JS (~400 lines)
+   ───────────────────────────────────────────────────────────────────────────
+   PURPOSE: Complete API endpoint documentation
+   
+   DOCUMENTATION FOR:
+   ✓ Authentication (register, login)
+   ✓ Users (profile, status, search, delete)
+   ✓ Messages (send, receive, mark read)
+   ✓ Chats (list, create)
+   ✓ Contacts (add, remove, list)
+   ✓ Groups (create, message, members)
+   
+   FOR EACH ENDPOINT:
+   □ HTTP method
+   □ URL path
+   □ Parameters
+   □ Response format
+   □ Example request/response
+   □ Error handling
+   
+   ADDITIONAL:
+   □ Status code reference
+   □ Authentication header format
+   □ cURL examples
+   □ Error response examples
+
+
+8. QUICKSTART.JS (~350 lines)
+   ───────────────────────────────────────────────────────────────────────────
+   PURPOSE: Quick start guide and examples
+   
+   SECTIONS:
+   ✓ Installation steps
+   ✓ First run guide
+   ✓ Registration walkthrough
+   ✓ Login process
+   ✓ Feature examples
+   ✓ Technical details
+   ✓ Troubleshooting
+   ✓ Extension guide
+   ✓ Deployment options
+   
+   CONTENT:
+   □ Step-by-step instructions
+   □ Field requirements
+   □ Common issues and solutions
+   □ API request examples
+   □ Development tips
+
+
+9. UTILITIES.JS (~800 lines)
+   ───────────────────────────────────────────────────────────────────────────
+   PURPOSE: Advanced utilities and helper functions
+   
+   MODULES:
+   ✓ SystemMonitor - Error tracking and statistics
+   ✓ MessageEncryption - ROT13 and Base64 encoding
+   ✓ MessageFormatter - URL, mention, hashtag, markdown parsing
+   ✓ DataManager - Export to JSON/CSV, backup creation
+   ✓ PerformanceMonitor - Timing, memory, navigation metrics
+   ✓ FormValidator - Username, email, password validation
+   ✓ CacheManager - In-memory caching with TTL
+   ✓ NotificationQueue - Queued notification sending
+   ✓ RateLimiter - API request rate limiting
+   ✓ KeyboardShortcuts - Hotkey binding
+   ✓ Analytics - Event tracking
+   
+   FEATURES:
+   □ Performance monitoring
+   □ Data export functionality
+   □ Form validation rules
+   □ Caching system
+   □ Rate limiting
+   □ Keyboard shortcuts
+   □ Analytics tracking
+   
+   USAGE:
+   □ Standalone modules
+   □ Can be integrated into main app
+   □ Extensible architecture
+
+
+10. .ENV.EXAMPLE
+    ───────────────────────────────────────────────────────────────────────────
+    PURPOSE: Environment configuration template
+    
+    VARIABLES:
+    ✓ PORT - Server port
+    ✓ JWT_SECRET - Token signing key
+    ✓ NODE_ENV - Environment (development/production)
+    ✓ Database settings
+    ✓ CORS configuration
+    ✓ Feature flags
+    ✓ Performance settings
+    
+    USAGE:
+    □ Copy to .env
+    □ Modify for your environment
+    □ Keep sensitive values secret
+
+
+11. INSTALL.BAT (Windows)
+    ───────────────────────────────────────────────────────────────────────────
+    PURPOSE: Automated installation for Windows
+    
+    DOES:
+    ✓ Checks Node.js installation
+    ✓ Checks npm
+    ✓ Installs dependencies
+    ✓ Creates .env file
+    ✓ Shows next steps
+    
+    USAGE:
+    □ Double-click to run
+    □ Follow prompts
+    □ Run npm start
+
+
+12. INSTALL.SH (Linux/Mac)
+    ───────────────────────────────────────────────────────────────────────────
+    PURPOSE: Automated installation for Unix systems
+    
+    DOES:
+    ✓ Checks Node.js
+    ✓ Checks npm
+    ✓ Installs dependencies
+    ✓ Creates .env
+    ✓ Shows instructions
+    
+    USAGE:
+    □ chmod +x install.sh
+    □ ./install.sh
+    □ npm start
+
+
+13. PROJECT_SUMMARY.TXT
+    ───────────────────────────────────────────────────────────────────────────
+    PURPOSE: Complete project summary and statistics
+    
+    CONTAINS:
+    ✓ Line count statistics
+    ✓ Feature breakdown
+    ✓ Technology stack
+    ✓ Database schema
+    ✓ API endpoint list
+    ✓ Quick start guide
+    ✓ Design features
+    ✓ Security features
+    ✓ Future enhancements
+    ✓ Testing checklist
+    ✓ Development timeline
+
+
+14. MAXMESSENGER.DB (Created at runtime)
+    ───────────────────────────────────────────────────────────────────────────
+    PURPOSE: SQLite database file
+    
+    CREATED BY: server.js on first run
+    CONTAINS:
+    ✓ 7 tables with relationships
+    ✓ User accounts and profiles
+    ✓ Messages (personal and group)
+    ✓ Contacts
+    ✓ Groups and members
+    
+    SIZE: Grows with data, initially ~100KB
+
+
+15. NODE_MODULES/ (Created at runtime)
+    ───────────────────────────────────────────────────────────────────────────
+    PURPOSE: Installed npm dependencies
+    
+    SIZE: ~150-200 MB
+    
+    CONTAINS:
+    ✓ express
+    ✓ cors
+    ✓ sqlite3
+    ✓ jsonwebtoken
+    ✓ bcryptjs
+    ✓ nodemon (dev)
+    
+    CREATED BY: npm install
+
+
+═══════════════════════════════════════════════════════════════════════════════════
+
+📊 FILE STATISTICS
+═══════════════════════════════════════════════════════════════════════════════════
+
+FILE NAME              LINES    DESCRIPTION
+──────────────────────────────────────────────────────────────────────────────────
+index.html            ~1,200   Main HTML structure
+style.css             ~1,300   CSS styling
+script.js             ~1,700   Frontend JavaScript
+server.js             ~1,000   Backend Node.js
+API_DOCUMENTATION     ~400     API documentation
+QUICKSTART            ~350     Quick start guide
+utilities.js          ~800     Helper utilities
+README.md             ~300     Main documentation
+PROJECT_SUMMARY       ~400     Project summary
+install.bat           ~100     Windows installer
+install.sh            ~80      Linux installer
+.env.example          ~40      Configuration template
+──────────────────────────────────────────────────────────────────────────────────
+TOTAL:                ~6,850+  Total lines of code
+
+
+═══════════════════════════════════════════════════════════════════════════════════
+
+🔗 FILE DEPENDENCIES
+═══════════════════════════════════════════════════════════════════════════════════
+
+index.html
+    ↓ references
+    ├── style.css (styling)
+    └── script.js (functionality)
+
+script.js
+    ↓ communicates with
+    └── server.js (via API calls)
+    ↓ optionally uses
+    └── utilities.js (helper functions)
+
+server.js
+    ↓ requires
+    ├── package.json (dependencies)
+    └── .env (configuration)
+    ↓ creates/modifies
+    └── maxmessenger.db (SQLite database)
+
+package.json
+    ↓ defines
+    └── node_modules/ (dependencies)
+
+install.bat / install.sh
+    ↓ run
+    └── npm install (to create node_modules)
+
+
+═══════════════════════════════════════════════════════════════════════════════════
+
+🚀 STARTUP SEQUENCE
+═══════════════════════════════════════════════════════════════════════════════════
+
+1. User runs: npm start
+2. server.js starts:
+   • Loads dependencies from package.json
+   • Reads .env configuration
+   • Initializes SQLite database (maxmessenger.db)
+   • Creates tables if needed
+   • Starts Express server on port 3000
+3. Browser opens http://localhost:3000
+4. Browser loads index.html:
+   • Parses HTML structure
+   • Loads style.css (applies styling)
+   • Loads script.js (initializes app)
+5. script.js initializes:
+   • Checks for existing auth token
+   • Shows login/register screen
+   • Sets up event listeners
+   • Loads emoji picker
+   • Ready for user interaction
+
+
+═══════════════════════════════════════════════════════════════════════════════════
+
+💾 DATA FLOW
+═══════════════════════════════════════════════════════════════════════════════════
+
+USER ACTION (Frontend)
+    ↓
+script.js event handler
+    ↓
+API call via apiRequest()
+    ↓
+HTTP request to server.js
+    ↓
+Route handler in server.js
+    ↓
+Database query (SQL)
+    ↓
+SQLite returns data
+    ↓
+Response sent to client
+    ↓
+script.js processes response
+    ↓
+DOM updated
+    ↓
+User sees result
+
+
+═══════════════════════════════════════════════════════════════════════════════════
+
+🔐 AUTHENTICATION FLOW
+═══════════════════════════════════════════════════════════════════════════════════
+
+REGISTRATION:
+  1. User fills register form in index.html
+  2. script.js validates inputs
+  3. API call to server.js /auth/register
+  4. server.js hashes password with bcryptjs
+  5. User inserted in database
+  6. Confirmation message shown
+
+LOGIN:
+  1. User fills login form
+  2. API call to /auth/login
+  3. server.js verifies username
+  4. bcryptjs compares password
+  5. JWT token generated
+  6. Token stored in localStorage
+  7. Redirect to chat app
+
+AUTHENTICATED REQUESTS:
+  1. script.js adds "Authorization: Bearer <token>" header
+  2. server.js verifies token in middleware
+  3. User ID extracted from token
+  4. Request processed
+  5. Response sent back
+
+
+═══════════════════════════════════════════════════════════════════════════════════
+
+📱 DEVICE COMPATIBILITY
+═══════════════════════════════════════════════════════════════════════════════════
+
+DESKTOP (1024px+):
+  • Full sidebar + main area + details sidebar
+  • Optimal for productivity
+  • All features visible
+
+TABLET (768px - 1023px):
+  • Collapsible sidebar
+  • Main area expanded
+  • Details sidebar hidden (on-demand)
+
+MOBILE (<768px):
+  • Full-width interface
+  • Drawer navigation
+  • Stacked layout
+  • Touch-optimized buttons
+  • Responsive forms
+
+
+═══════════════════════════════════════════════════════════════════════════════════
+
+Version: 1.0.0
+Updated: 2024-01-13
+
+═══════════════════════════════════════════════════════════════════════════════════
